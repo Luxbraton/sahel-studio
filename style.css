@@ -99,7 +99,7 @@ nav>span svg {color:var(--accent); width:19px}
 @keyframes rise {from {opacity:0; transform:translateY(12px)}}
 .tag {font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.14em; gap:8px}
 .tag svg {color:#ea580c; width:18px; stroke-linecap:butt}
-h1 {font-size:clamp(58px,5.75vw,94px); line-height:.96; letter-spacing:-.068em; margin:15px 0 16px -.045em}
+.hero h1 {font-size:clamp(58px,5.75vw,94px); line-height:.96; letter-spacing:-.068em; margin:15px 0 16px -.045em}
 em {color:var(--pop); font-style:normal}
 .copy p {font-size:clamp(14px,1.14vw,19px); max-width:100%}
 #hero-shop {background:#111827; margin-top:26px; gap:20px; border-radius:32px; min-height:50px; padding-inline:26px}
@@ -123,15 +123,31 @@ em {color:var(--pop); font-style:normal}
 .categories button {font-size:14px; font-weight:650; display:flex; align-items:center; flex-direction:column; gap:13px}
 .categories img {border-radius:50%; width:min(9.3vw,150px); aspect-ratio:1; transition:transform .3s}
 .categories button:hover img {transform:translateY(-4px)}
-.categories button[aria-pressed=true] img {outline:3px solid var(--green); outline-offset:4px}
-.categories button:disabled {opacity:.4}
-#filter-status {margin-bottom:26px; overflow-wrap:anywhere}
-#filter-status button {flex:none}
-#catalog {padding-bottom:38px}
-.group {padding:30px 0; border-top:1px solid var(--line)}
-.group h2 {display:flex; align-items:center; gap:12px}
-.group h2:before {content:''; width:6px; height:1em; border-radius:5px; background:var(--tone)}
-.grid {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:22px; margin-top:24px}
+#trending {padding:32px 0 60px; border-top:1px solid var(--line)}
+#trending h2 {display:flex; align-items:center; gap:12px}
+#trending h2 svg {width:1em; height:1em; color:var(--hot); stroke-width:2.3}
+#catalog {padding:24px 0 60px; min-height:calc(100svh - var(--bar))}
+#store {min-height:36px; gap:10px}
+#store svg {transform:rotate(180deg)}
+.catalog-heading {margin:20px 0 24px; gap:18px}
+#collection-title {font-size:clamp(30px,3.25vw,52px); overflow-wrap:anywhere; outline:none}
+#item-count {margin-top:7px; font-size:14px}
+#pills {display:flex; gap:9px; overflow:auto; padding:4px 3px 8px; margin-inline:-3px; scrollbar-width:thin}
+#pills button,.catalog-heading .sort {
+  display:flex; align-items:center; flex:none; min-height:42px; padding:0 18px;
+  border:1px solid var(--line); border-radius:24px; font-size:13px; font-weight:650;
+}
+#pills button:hover,.sort:hover {border-color:var(--accent)}
+#pills [aria-pressed=true] {background:var(--text); color:var(--bg); border-color:var(--text)}
+.catalog-heading .sort {margin:0; gap:8px; align-self:center; position:relative; cursor:pointer}
+.sort svg {width:18px}
+.sort #sort {position:absolute; inset:0; width:100%; height:100%; opacity:0; margin:0; cursor:pointer}
+.sort:focus-within {outline:2px solid var(--green); outline-offset:2px}
+#empty {padding:80px 0; text-align:center}
+#empty button {margin:24px auto}
+@keyframes enter-view {from {opacity:0; transform:translateX(14px)}}
+.enter {animation:enter-view .3s cubic-bezier(.22,.65,.25,1) both}
+.grid {display:grid; grid-auto-rows:1fr; grid-template-columns:repeat(4,minmax(0,1fr)); gap:22px; margin-top:24px}
 article {min-width:0; display:flex; flex-direction:column}
 .photo {border-radius:14px; overflow:hidden; position:relative; background:var(--soft)}
 .photo img {aspect-ratio:4/5; transition:transform .55s}
@@ -168,7 +184,7 @@ details {border-bottom:1px solid var(--line); padding:18px 0; line-height:1.8}
 summary {cursor:pointer; font-weight:700}
 #tracking {padding:30px; border-radius:16px}
 #tracking svg {width:30px; height:30px; color:var(--accent); margin-bottom:12px}
-#support-link {position:fixed; bottom:22px; right:20px; border-radius:50%; color:white; background:#059669; box-shadow:0 4px 18px #01382838; display:grid; place-items:center; width:52px; height:52px; z-index:4}
+#support-link {position:fixed; bottom:22px; right:7px; border-radius:50%; color:white; background:#059669; box-shadow:0 4px 18px #01382838; display:grid; place-items:center; width:44px; height:44px; z-index:4}
 #support-link:hover {transform:translateY(-3px)}
 #support-link svg {width:27px; height:27px}
 footer {background:#101827; color:#f9fafb; font-size:13px; padding:56px 0 26px}
@@ -230,6 +246,10 @@ dialog>.close {position:sticky; float:right; top:10px; margin:0 10px -40px 0; z-
 #confirmation strong {font-size:30px; color:var(--accent)}
 #toast {position:fixed; bottom:30px; left:50%; transform:translateX(-50%); padding:14px 22px; border-radius:12px; color:white; background:#111827; z-index:8; box-shadow:0 4px 20px #0002}
 
+@media(max-width:1300px) {
+  #support-link {position:static; width:34px; height:34px; box-shadow:none}
+  #support-link svg {width:20px; height:20px}
+}
 @media(max-width:1040px) {
   .tools {gap:18px}
   .tools span,nav>span {display:none}
@@ -259,7 +279,7 @@ dialog>.close {position:sticky; float:right; top:10px; margin:0 10px -40px 0; z-
   .hero {margin-top:14px; aspect-ratio:auto; min-height:315px}
   .hero img {object-position:62% top}
   .copy {width:58%}
-  h1 {font-size:7.1vw}
+  .hero h1 {font-size:7.1vw}
   .copy p {font-size:13px}
   .arrows {right:14px; bottom:14px}
   #hero-shop {padding-inline:18px; min-height:44px; font-size:13px; margin-top:18px}
@@ -278,14 +298,12 @@ dialog>.close {position:sticky; float:right; top:10px; margin:0 10px -40px 0; z-
   nav {font-size:clamp(11px,3.05vw,13px); justify-content:space-between}
   #best {gap:2px}
   #best svg {width:14px}
-  #new span {display:none}
-  #new:before {content:'New In'}
   #departments:after {display:none}
   .hero {display:block; border-radius:16px; padding-top:55vw}
   .hero img {width:100%; height:65vw; object-position:84% 0}
   .hero:after,.dark .hero:after {background:linear-gradient(0deg,var(--tint) calc(100% - 65vw),transparent calc(100% - 41vw))}
   .copy {width:100%; padding:0 20px 24px}
-  h1 {font-size:clamp(36px,10.8vw,55px); margin:9px 0 12px}
+  .hero h1 {font-size:clamp(36px,10.8vw,55px); margin:9px 0 12px}
   .tag {font-size:10px; gap:5px}
   .tag svg {width:16px; height:16px}
   .copy p {max-width:31ch; font-size:13px}
@@ -297,11 +315,19 @@ dialog>.close {position:sticky; float:right; top:10px; margin:0 10px -40px 0; z-
   .categories button {font-size:11px}
   h2 {font-size:21px}
   .link {font-size:12px}
-  .group {padding:22px 0}
+  #trending {padding:22px 0 36px}
+  #catalog {padding-top:12px}
+  .catalog-heading {margin:10px 0 14px; gap:10px}
+  #collection-title {font-size:26px}
+  #item-count {margin-top:5px; font-size:13px}
+  #pills {gap:7px; scrollbar-width:none}
+  #pills button,.catalog-heading .sort {padding-inline:14px; font-size:12px; min-height:38px}
+  .catalog-heading .sort {gap:5px; padding-inline:11px}
+  #catalog .grid {margin-top:12px}
   .grid {gap:26px 12px; margin-top:18px}
   .photo {border-radius:10px}
-  .favorite {top:7px; right:7px; width:31px; height:31px}
-  .favorite svg {width:16px}
+  .favorite {top:7px; right:7px; width:38px; height:38px}
+  .favorite svg {width:18px}
   .view {bottom:7px; right:7px; padding:6px 10px; font-size:11px}
   article h3 {font-size:14px}
   .rating {font-size:11px; margin-top:9px}
@@ -314,7 +340,6 @@ dialog>.close {position:sticky; float:right; top:10px; margin:0 10px -40px 0; z-
   #reviews .heading {align-items:start; flex-direction:column}
   #write {min-height:38px; font-size:12px; padding:0 14px}
   #tracking {padding:20px}
-  #support-link {width:44px; height:44px; right:10px; bottom:14px}
   .foot {grid-template-columns:1fr 1fr; gap:26px}
   .foot>div:first-child {grid-column:1/-1}
   .drawer-body {padding:16px}

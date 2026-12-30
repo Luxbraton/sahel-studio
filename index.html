@@ -34,13 +34,14 @@
   </div></div>
   <header>
     <div class="wrap header-main">
-      <a class="logo" href="./"><svg><use href="#starburst"/></svg>SAHEL STUDIO</a>
+      <a class="logo" href="#top"><svg><use href="#starburst"/></svg>SAHEL STUDIO</a>
       <form id="search" role="search">
         <button aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg></button>
         <input type="search" placeholder="Search for products, categories and more" aria-label="Search products" autocomplete="off">
         <kbd>/</kbd>
       </form>
       <div class="tools">
+        <a id="support-link" href="#support" aria-label="Quick support"><svg><use href="#bubble"/></svg></a>
         <button id="theme" aria-label="Switch to dark mode"><svg><use href="#moon"/></svg></button>
         <button id="saved" aria-label="Wishlist"><svg><use href="#heart"/></svg><span>Wishlist</span><b hidden></b></button>
         <button id="bag" aria-label="Shopping bag"><svg><use href="#bag-icon"/></svg><span>Bag</span><b id="count" aria-live="polite">0</b></button>
@@ -48,59 +49,87 @@
     </div>
     <nav class="wrap" aria-label="Shop departments">
       <div id="departments"></div>
-      <button id="new"><span>New Arrivals</span></button>
+      <button id="new">New In</button>
       <button id="best"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13 1c2 7-3 8-2 13 2-1 4-3 5-6 9 8 2 15-4 15S1 17 5 10l2 3c0-4 1-8 6-12Z"/></svg>Best Sellers</button>
       <span><svg><use href="#truck"/></svg> Nationwide delivery</span>
     </nav>
   </header>
   <main>
-    <div class="wrap">
-      <section class="hero" aria-label="Featured collections" aria-roledescription="carousel">
-        <img src="assets/shop/banner0.webp" alt="Orange track jacket and emerald striped polo" fetchpriority="high">
-        <div class="copy">
-          <div class="tag"><svg><use href="#starburst"/></svg><span>New season</span></div>
-          <h1>Fresh fits.<br><em>Bold moves.</em></h1>
-          <p>Everyday essentials and standout styles for everyone.</p>
-          <button class="primary" id="hero-shop"><span>Shop New Arrivals</span><svg><use href="#arrow"/></svg></button>
-        </div>
-        <div class="dots" aria-label="Select collection"></div>
-        <div class="arrows">
-          <button aria-label="Previous collection"><svg><use href="#next"/></svg></button>
-          <button aria-label="Next collection"><svg><use href="#next"/></svg></button>
-        </div>
-      </section>
-      <section id="categories">
-        <div class="heading"><h2>Shop by Category</h2><button class="link" id="all">View all <svg><use href="#arrow"/></svg></button></div>
-        <div class="categories"></div>
-      </section>
-      <div id="catalog">
-        <div class="heading" id="filter-status" hidden><h2 aria-live="polite"></h2><button class="link">Clear filters</button></div>
-        <div id="sections"></div>
+    <div id="home">
+      <div class="wrap">
+        <section class="hero" aria-label="Featured collections" aria-roledescription="carousel">
+          <img src="assets/shop/banner0.webp" alt="Orange track jacket and emerald striped polo" fetchpriority="high">
+          <div class="copy">
+            <div class="tag"><svg><use href="#starburst"/></svg><span>New season</span></div>
+            <h1>Fresh fits.<br><em>Bold moves.</em></h1>
+            <p>Everyday essentials and standout styles for everyone.</p>
+            <button class="primary" id="hero-shop"><span>Shop New Arrivals</span><svg><use href="#arrow"/></svg></button>
+          </div>
+          <div class="dots" aria-label="Select collection"></div>
+          <div class="arrows">
+            <button aria-label="Previous collection"><svg><use href="#next"/></svg></button>
+            <button aria-label="Next collection"><svg><use href="#next"/></svg></button>
+          </div>
+        </section>
+        <section id="categories">
+          <div class="heading"><h2>Shop by Category</h2><button class="link" id="all">View all <svg><use href="#arrow"/></svg></button></div>
+          <div class="categories"></div>
+        </section>
+        <section id="trending">
+          <div class="heading">
+            <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 17 7-7 5 5 8-10m-7 0h7v7"/></svg>Trending Now</h2>
+            <button class="link" id="more">Shop all <svg><use href="#arrow"/></svg></button>
+          </div>
+          <div class="grid"></div>
+        </section>
       </div>
+      <section id="reviews" class="band"><div class="wrap">
+        <div class="heading"><h2>Verified Customer Reviews</h2><button class="primary" id="write">Write a Review</button></div>
+        <p class="muted">Sample reviews illustrate the store experience. New reviews are local to this browser. Only a matching demo order can earn an order link.</p>
+        <div id="feedback"></div>
+      </div></section>
+      <section id="support" class="wrap">
+        <div><h2>Customer Support &amp; FAQ</h2>
+          <details><summary>Delivery timelines</summary>Allow 1–2 business days for Lagos and Abuja, 2–4 for other major cities and 3–7 elsewhere in Nigeria. Checkout estimates depend on your location.</details>
+          <details><summary>Size &amp; exchange policy</summary>Check the size guide in Quick View. Request an exchange within 7 days of delivery with your order ID. Keep tags and original packaging intact.</details>
+          <details><summary>Return guarantee</summary>Report damaged or incorrect items within 7 days with a photo for a replacement or refund. For hygiene, opened underwear and earrings are excluded from change-of-mind returns.</details>
+          <details><summary>How do I contact support?</summary>Email <a href="mailto:hello@sahelstudio.com">hello@sahelstudio.com</a> or <a href="https://wa.me/?text=Hello%20Sahel%20Studio%2C%20I%20need%20help" target="_blank" rel="noopener">share your question on WhatsApp</a>. These store contacts are illustrative.</details>
+        </div>
+        <form id="tracking"><svg><use href="#box"/></svg><h2>Track your order</h2>
+          <p>Find a demo order placed on this browser.</p>
+          <label>Tracking number<input required name="code" placeholder="#SHL-84920" maxlength="20"></label>
+          <button class="primary">Track Order</button><output></output>
+        </form>
+      </section>
     </div>
-    <section id="reviews" class="band"><div class="wrap">
-      <div class="heading"><h2>Verified Customer Reviews</h2><button class="primary" id="write">Write a Review</button></div>
-      <p class="muted">Sample reviews illustrate the store experience. New reviews are local to this browser. Only a matching demo order can earn an order link.</p>
-      <div id="feedback"></div>
-    </div></section>
-    <section id="support" class="wrap">
-      <div><h2>Customer Support &amp; FAQ</h2>
-        <details><summary>Delivery timelines</summary>Allow 1–2 business days for Lagos and Abuja, 2–4 for other major cities and 3–7 elsewhere in Nigeria. Checkout estimates depend on your location.</details>
-        <details><summary>Size &amp; exchange policy</summary>Check the size guide in Quick View. Request an exchange within 7 days of delivery with your order ID. Keep tags and original packaging intact.</details>
-        <details><summary>Return guarantee</summary>Report damaged or incorrect items within 7 days with a photo for a replacement or refund. For hygiene, opened underwear and earrings are excluded from change-of-mind returns.</details>
-        <details><summary>How do I contact support?</summary>Email <a href="mailto:hello@sahelstudio.com">hello@sahelstudio.com</a> or <a href="https://wa.me/?text=Hello%20Sahel%20Studio%2C%20I%20need%20help" target="_blank" rel="noopener">share your question on WhatsApp</a>. These store contacts are illustrative.</details>
+    <section id="catalog" class="wrap" aria-labelledby="collection-title" hidden>
+      <button class="link" id="store"><svg><use href="#arrow"/></svg>Back to Store</button>
+      <div class="heading catalog-heading">
+        <div>
+          <h1 id="collection-title" tabindex="-1"></h1>
+          <p id="item-count" class="muted" aria-live="polite"></p>
+        </div>
+        <label class="sort">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20V4L3 8m4-4 4 4m6-4v16l-4-4m4 4 4-4"/></svg>
+          <span>Sort by</span>
+          <select id="sort" aria-label="Sort by price">
+            <option value="">Featured</option>
+            <option value="asc">Price: Low to High</option>
+            <option value="desc">Price: High to Low</option>
+          </select>
+        </label>
       </div>
-      <form id="tracking"><svg><use href="#box"/></svg><h2>Track your order</h2>
-        <p>Find a demo order placed on this browser.</p>
-        <label>Tracking number<input required name="code" placeholder="#SHL-84920" maxlength="20"></label>
-        <button class="primary">Track Order</button><output></output>
-      </form>
+      <div id="pills" role="group" aria-label="Filter by category"></div>
+      <div class="grid"></div>
+      <div id="empty" hidden>
+        <h2></h2>
+        <button class="primary">Browse all products</button>
+      </div>
     </section>
   </main>
-  <a id="support-link" href="#support" aria-label="Quick support"><svg><use href="#bubble"/></svg></a>
   <footer><div class="wrap">
     <div class="foot">
-      <div><a class="logo" href="./"><svg><use href="#starburst"/></svg>SAHEL STUDIO</a>
+      <div><a class="logo" href="#top"><svg><use href="#starburst"/></svg>SAHEL STUDIO</a>
         <p>Fashion from Lagos, for everyone.</p>
         <div class="social"><a href="https://www.instagram.com/sahelstudio/">Instagram</a><a href="https://www.tiktok.com/@sahelstudio">TikTok</a><a href="https://x.com/sahelstudio">X</a><a href="https://wa.me/?text=Hi%20Sahel%20Studio">WhatsApp</a></div>
       </div>

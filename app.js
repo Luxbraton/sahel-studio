@@ -107,7 +107,6 @@ const photo = (p, color=p.color) => `<img src="assets/shop/${color ? 'alt':'item
 const newItems = [0,2,5,7,8,11,12,14,17,18,20,22,24,26,28,29];
 const saved = new Set(read('wishlist', []));
 const quick = $('#quick');
-let dept = 'All', group = -1, mode = '', term = '';
 const campaigns = [
   ['New season','Fresh fits.','Bold moves.','Everyday essentials and standout styles for everyone.','Shop New Arrivals','Orange track jacket and emerald striped polo'],
   ['The dress edit','Sunshine','in bloom.','Discover dresses and soft layers for days out.','Shop Dresses','Coral floral sundress on a peach background'],
@@ -150,74 +149,189 @@ function card(p) {
     <button class="view open-product">Quick View</button></div>
     ${rating(p)}<h3>${p.name}</h3>${choices(p)}</article>`;
 }
-$('#sections').innerHTML = groups.map((g,i)=>`<section class="group" style="--tone:${g[2]}">
-  <h2>${g[1]}</h2><div class="grid">${products.filter(p=>p.group===i).map(card).join('')}</div></section>`).join('');
+const home = $('#home');
+const catalog = $('#catalog');
+const catalogGrid = $('#catalog .grid');
+const trending = [0,8,17,12];
+const collections = {
+  Women: {title:"Women's Collection", matches:p=>p.dept==='Women' || p.dept==='Unisex'},
+  Men: {title:"Men's Collection", matches:p=>p.dept==='Men'},
+  Unisex: {title:'Unisex Collection', matches:p=>p.dept==='Unisex'},
+  New: {title:'New In', matches:p=>newItems.includes(p.id)},
+  Best: {title:'Best Sellers', matches:p=>p.rating>=4.8},
+  Wishlist: {title:'Wishlist', matches:p=>saved.has(p.id)}
+};
+let route = {};
+
 $('.categories').innerHTML = groups.map(([label],i)=>`<button><img src="assets/shop/category${i}.webp" alt="">${label}</button>`).join('');
 $('#departments').innerHTML = departments.map(d=>`<button>${d}</button>`).join('');
-function departmentMatch(p) {
-  return dept==='All' || p.dept===dept || (dept!=='Unisex' && p.dept==='Unisex');
-}
-function filter(scroll=true) {
-  let count = 0;
-  $$('article').forEach((card,i) => {
-    const p = products[i];
-    const text = [p.name,p.description,p.dept,groups[p.group][1],...p.shades].join(' ').toLowerCase();
-    card.hidden = !departmentMatch(p) || (group>=0 && group!==p.group) ||
-      (mode==='Wishlist' && !saved.has(i)) || (mode==='New Arrivals' && !newItems.includes(i)) ||
-      (mode==='Best Sellers' && p.rating<4.8) || !term.toLowerCase().split(/\s+/).every(word=>text.includes(word));
-    if (!card.hidden) count++;
-  });
-  $$('.group').forEach(section=> section.hidden = !section.querySelector('article:not([hidden])'));
-  $$('#departments button').forEach(b=> b.setAttribute('aria-pressed',b.textContent===dept));
-  $$('.categories button').forEach((b,i)=>{
-    b.setAttribute('aria-pressed',group===i);
-    b.disabled = !products.some(p=>p.group===i && departmentMatch(p));
-  });
-  for (const [id,label] of [['new','New Arrivals'],['best','Best Sellers'],['saved','Wishlist']]) {
-    $('#'+id).setAttribute('aria-pressed',mode===label);
-  }
+
+function updateWishlist() {
   $('#saved b').hidden = !saved.size;
   $('#saved b').textContent = saved.size;
-  const label = [dept!=='All' && dept, groups[group]?.[0],mode,term && '“'+term+'”'].filter(Boolean).join(' · ');
-  $('#filter-status').hidden = !label;
-  $('#filter-status h2').textContent = label + (count ? ' ('+count+')' : ' — No items found');
-  if (scroll) $('#catalog').scrollIntoView();
 }
-function browse(next={}) {
-  dept = next.dept || 'All';
-  group = next.group ?? -1;
-  term = next.term || '';
-  mode = next.mode || '';
-  $('#search input').value = term;
-  filter();
+
+function sortCards() {
+  if (!route.sort) return;
+  const direction = route.sort==='desc' ? -1 : 1;
+  const cards = [...catalogGrid.children];
+  const ordered = [...cards].sort((left,right)=>{
+    const a = products[left.dataset.id], b = products[right.dataset.id];
+    return direction*(price(a)-price(b)) || a.id-b.id;
+  });
+  if (ordered.some((card,i)=>card!==cards[i])) {
+    const active = document.activeElement;
+    catalogGrid.replaceChildren(...ordered);
+    if (catalogGrid.contains(active)) active.focus({preventScroll:true});
+  }
 }
-$$('#departments button').forEach(b=> b.onclick = () => browse({dept:b.textContent}));
-$$('.categories button').forEach((b,i)=> b.onclick = ()=> browse({dept,group:i}));
-$('#new').onclick = () => browse({mode:'New Arrivals'});
-$('#best').onclick = () => browse({mode:'Best Sellers'});
-$('#saved').onclick = () => browse({mode:mode==='Wishlist'?'':'Wishlist'});
-$('#hero-shop').onclick = () => slide ? browse({group:slide+1}) : $('#new').click();
-$('#all').onclick = $('#filter-status button').onclick = () => browse();
-$('footer a[href="#catalog"]').onclick = () => browse();
-$('#search').onsubmit = event => {
+
+function renderCatalog() {
+  const {collection, category, query, sort} = route;
+  const scope = collections[collection];
+  const words = query.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+  const pool = products.filter(p=>{
+    if (scope && !scope.matches(p)) return false;
+    if (!query) return true;
+    const text = [p.name,p.description,p.dept,groups[p.group][1],...p.shades].join(' ').toLowerCase();
+    const tokens = text.split(/[^\p{L}\p{N}]+/u);
+    if (!words.length) return false;
+    return words.every(word=>tokens.some(token=>token.startsWith(word)));
+  });
+  const matches = pool.filter(p=>!category || groups[p.group][0]===category);
+  if (collection==='Women') {
+    matches.sort((a,b)=>Number(a.dept==='Unisex')-Number(b.dept==='Unisex'));
+  }
+  const title = scope?.title || (query && 'Results for “'+query+'”') || groups.find(g=>g[0]===category)?.[1] || 'All Products';
+  $('#collection-title').textContent = title;
+  document.title = title + ' — SAHEL STUDIO';
+  $('#item-count').textContent = matches.length + (matches.length===1 ? ' item' : ' items');
+  $('#empty').hidden = matches.length>0;
+  $('#empty h2').textContent = collection==='Wishlist' && !pool.length ? 'Your wishlist is empty' : 'No matching products';
+  $('#sort').value = sort;
+  $('.sort span').textContent = {asc:'Low to High',desc:'High to Low'}[sort] || 'Sort by';
+
+  const available = groups.filter(([label],i)=>label===category || pool.some(p=>p.group===i));
+  const labels = ['',...available.map(g=>g[0])];
+  $('#pills').innerHTML = labels.map(label=>
+    `<button data-category="${label}" aria-pressed="${category===label}">${label || 'All'}</button>`
+  ).join('');
+  const pill = $('#pills [aria-pressed=true]');
+  const strip = $('#pills');
+  strip.scrollLeft += pill.getBoundingClientRect().left - strip.getBoundingClientRect().left - (strip.clientWidth-pill.offsetWidth)/2;
+  catalogGrid.innerHTML = matches.map(card).join('');
+  sortCards();
+}
+
+function enter(view) {
+  view.classList.remove('enter');
+  void view.offsetWidth;
+  view.classList.add('enter');
+}
+
+// Store view state in the URL so deep links, refresh and browser navigation agree.
+function renderRoute(focus=false) {
+  const [screen, params] = location.hash.slice(1).split('?');
+  const showingCatalog = screen==='catalog';
+  const values = new URLSearchParams(params);
+  const collection = values.get('collection');
+  route = {
+    collection: Object.hasOwn(collections,collection) ? collection : '',
+    category: groups.find(g=>g[0]===values.get('category'))?.[0] || '',
+    sort: ['asc','desc'].includes(values.get('sort')) ? values.get('sort') : '',
+    query: values.get('query') || ''
+  };
+  const changed = home.hidden !== showingCatalog;
+  home.hidden = showingCatalog;
+  catalog.hidden = !showingCatalog;
+  $('#search input').value = route.query;
+  $$('#departments button').forEach(b=>b.setAttribute('aria-pressed',showingCatalog ? b.textContent===route.collection : b.textContent==='All'));
+  for (const [id,name] of [['new','New'],['best','Best'],['saved','Wishlist']]) {
+    $('#'+id).setAttribute('aria-pressed',showingCatalog && route.collection===name);
+  }
+  if (showingCatalog) {
+    $('#trending .grid').replaceChildren();
+    renderCatalog();
+    enter(catalog);
+    if (focus) $('#collection-title').focus({preventScroll:true});
+  } else {
+    catalogGrid.replaceChildren();
+    document.title = 'SAHEL STUDIO — Fashion for everyone';
+    if (changed || !$('#trending article')) $('#trending .grid').innerHTML = trending.map(id=>card(products[id])).join('');
+    if (changed) enter(home);
+    if (focus && screen==='top') $('.logo').focus({preventScroll:true});
+  }
+  const anchor = !showingCatalog && document.getElementById(screen);
+  if (anchor && home.contains(anchor)) anchor.scrollIntoView();
+  else {
+    // Cancel any small focus scroll left by the mobile search keyboard.
+    const nearTop = window.scrollY <= $('header').offsetHeight;
+    window.scrollTo({top:0,behavior:nearTop ? 'instant' : 'auto'});
+  }
+}
+
+function navigate(hash,replace=false) {
+  if (hash!==location.hash) {
+    if (replace) history.replaceState(history.state,'',hash);
+    else history.pushState({fromHome:!home.hidden},'',hash);
+  }
+  renderRoute(true);
+}
+function browse(options={},replace=false) {
+  const params = new URLSearchParams();
+  for (const [key,value] of Object.entries(options)) if (value) params.set(key,value);
+  navigate('#catalog'+(params.size?'?'+params:''),replace);
+}
+function backToStore() {
+  if (history.state?.fromHome && !catalog.hidden) history.back();
+  else navigate('#top');
+}
+history.scrollRestoration = 'manual';
+window.addEventListener('popstate',()=>renderRoute(true));
+$$('a[href^="#"]').forEach(link=>link.onclick=event=>{
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  navigate(link.hash);
+});
+$('#store').onclick = backToStore;
+$$('#departments button').forEach(b=> b.onclick = () => b.textContent==='All' ? navigate('#top') : browse({collection:b.textContent}));
+$$('.categories button').forEach((b,i)=> b.onclick = ()=> browse({category:groups[i][0]}));
+$('#new').onclick = () => browse({collection:'New'});
+$('#best').onclick = () => browse({collection:'Best'});
+$('#saved').onclick = () => route.collection==='Wishlist' ? backToStore() : browse({collection:'Wishlist'});
+$('#hero-shop').onclick = () => slide ? browse({category:groups[slide+1][0]}) : $('#new').click();
+$('#all').onclick = $('#more').onclick = $('#empty button').onclick = () => browse();
+$('#pills').onclick = event=>{
+  const button = event.target.closest('button');
+  if (!button || button.dataset.category===route.category) return;
+  browse({...route,category:button.dataset.category},true);
+  $('#pills [aria-pressed=true]').focus({preventScroll:true});
+};
+$('#sort').onchange = event=>{
+  browse({...route,sort:event.target.value},true);
+  $('#sort').focus({preventScroll:true});
+};
+$('#search').onsubmit = event=>{
   event.preventDefault();
   const query = $('#search input').value.trim();
-  const department = departments.find(name=>name.toLowerCase()===query.toLowerCase());
-  const category = groups.findIndex(([name])=>name.toLowerCase()===query.toLowerCase());
-  if (department) browse({dept:department});
-  else if (/^jerseys?$/i.test(query)) browse({group:3});
-  else if (category>=0) browse({group:category});
-  else browse({term:query});
   $('#search input').blur();
+  const department = departments.find(name=>name.toLowerCase()===query.toLowerCase());
+  const category = groups.find(([name])=>name.toLowerCase()===query.toLowerCase());
+  if (department==='All') navigate('#top');
+  else if (department) browse({collection:department});
+  else if (/^jerseys?$/i.test(query)) browse({category:'Jerseys'});
+  else if (category) browse({category:category[0]});
+  else browse({query});
 };
-$('#search input').onsearch = event => { if (!event.target.value && term) browse(); };
+$('#search input').onsearch = event => { if (!event.target.value && route.query) browse(); };
 document.addEventListener('keydown',event=>{
   if (event.key==='/' && !event.target.matches('input,textarea,select') && !$('dialog[open]')) {
     event.preventDefault();
     $('#search input').focus();
   }
 });
-filter(false);
+updateWishlist();
+renderRoute();
 
 function openProduct(p) {
   const box = $('#product');
@@ -254,12 +368,14 @@ document.addEventListener('click',event=>{
     if (saved.has(p.id)) saved.delete(p.id); else saved.add(p.id);
     save('wishlist',[...saved]);
     b.setAttribute('aria-pressed',saved.has(p.id));
-    filter(false);
+    updateWishlist();
+    if (route.collection==='Wishlist') renderCatalog();
   }
   if (b.matches('[data-size],[data-color]')) {
     if (b.dataset.size !== undefined) p.size = +b.dataset.size;
     else p.color = +b.dataset.color;
     syncProduct(p);
+    if (b.matches('[data-size]')) sortCards();
   }
   if (b.matches('.add')) {
     changeQty([p.id,p.color,p.size].join(':'),1);
@@ -449,7 +565,7 @@ function finish() {
     closeDrawer();
     $('#tracking input').value='#'+code;
     $('#tracking').requestSubmit();
-    $('#tracking').scrollIntoView();
+    navigate('#tracking');
   };
   delivery.reset();
   loadCities();
@@ -546,11 +662,3 @@ $('#newsletter').onsubmit=event=>{
   $('#newsletter output').textContent='Signup saved on this device. No emails will be sent in demo mode.';
   $('#newsletter input').value='';
 };
-
-// Keep the floating control clear of category tiles on small screens.
-function placeSupport() {
-  $('#support-link').hidden = innerWidth < 601 && scrollY < 280;
-}
-addEventListener('scroll',placeSupport,{passive:true});
-addEventListener('resize',placeSupport);
-placeSupport();
