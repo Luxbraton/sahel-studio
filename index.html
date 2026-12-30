@@ -2,124 +2,165 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#121110">
-  <title>SAHEL STUDIO — Drop 01 / Harmattan Capsule</title>
-  <meta name="description" content="Discover the Harmattan Capsule. Six numbered streetwear pieces from Sahel Studio, Lagos.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SAHEL STUDIO — Fashion for everyone</title>
+  <meta name="description" content="Shop women's, men's and unisex clothing, shoes, jewelry and everyday essentials from Sahel Studio, Nigeria.">
   <link rel="icon" href="data:,">
   <link rel="preload" as="font" crossorigin href="assets/space-grotesk.woff2">
   <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <script defer src="app.js"></script>
 </head>
 <body id="top">
-  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol>
-    <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
-    <symbol id="sun" viewBox="0 0 32 32">
-      <path stroke-width="3.5" d="M16 0v32M0 16h32M8 2l16 28M2 8l28 16M2 24 30 8M8 30 24 2"/>
-    </symbol>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="starburst" viewBox="0 0 32 32"><path stroke-width="5" d="M16 0v32M0 16h32M4.7 4.7l22.6 22.6M4.7 27.3 27.3 4.7"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3 12C-2 5 6-1 12 6c6-7 14-1 9 6z"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+    <symbol id="truck" viewBox="0 0 24 24"><path d="M2 17V5h13v12H8m7-9h4l4 6v3h-2M2 17h2"/><circle cx="6" cy="17" r="2"/><circle cx="19" cy="17" r="2"/></symbol>
+    <symbol id="box" viewBox="0 0 24 24"><path d="m12 2 10 5v10l-10 5-10-5V7Zm0 20V12L2 7m10 5 10-5M7 4.5l10 5"/></symbol>
+    <symbol id="bubble" viewBox="0 0 24 24"><path d="M21 11.5a9 9 0 0 1-13 8L2 21l1.7-6a9 9 0 1 1 17.3-3.5Z"/><path stroke-width="2.6" d="M8 12h.01M12 12h.01M16 12h.01"/></symbol>
     <symbol id="bag-icon" viewBox="0 0 24 24"><path d="M4 7h16l1 15H3zM8 10V6a4 4 0 0 1 8 0v4"/></symbol>
   </svg>
-  <div class="ticker">
-    <div class="track">
-      <div>Drop 01: Harmattan Capsule <i>•</i> Free Lagos &amp; Abuja express shipping over ₦80,000 <i>•</i> Limited numbered pieces <i>•</i></div>
-    </div>
-  </div>
-  <header>
-    <button id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Menu">
-      <svg><path d="M1 8h21M1 16h21"/></svg>
+  <div class="notice"><div class="wrap">
+    <button id="offer" title="Copy discount code">
+      <svg viewBox="0 0 24 24"><path d="M2 5h20v4a3 3 0 0 0 0 6v4H2v-4a3 3 0 0 0 0-6zM9 9h.1M15 15h.1M9 15l6-6"/></svg>
+      Get 10% off your order with code <b>SAHEL10</b>
     </button>
-    <a class="logo" href="#top">SAHEL STUDIO<sup>®</sup></a>
-    <nav id="navigation" aria-label="Categories"></nav>
-    <div class="tools">
-      <button id="find" aria-label="Search" aria-expanded="false" aria-controls="search-panel">
-        <svg><circle cx="10" cy="10" r="7.75"/><path d="m16 16 6 6"/></svg>
-      </button>
-      <button id="bag" aria-haspopup="dialog" aria-label="Shopping bag"><svg><use href="#bag-icon"/></svg><span>Bag</span> <b id="count" aria-live="polite">0</b></button>
+    <a href="#tracking"><svg><use href="#box"/></svg>Track Order</a>
+    <a href="#support">Help Center</a>
+  </div></div>
+  <header>
+    <div class="wrap header-main">
+      <a class="logo" href="./"><svg><use href="#starburst"/></svg>SAHEL STUDIO</a>
+      <form id="search" role="search">
+        <button aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg></button>
+        <input type="search" placeholder="Search for products, categories and more" aria-label="Search products" autocomplete="off">
+        <kbd>/</kbd>
+      </form>
+      <div class="tools">
+        <button id="theme" aria-label="Switch to dark mode"><svg><use href="#moon"/></svg></button>
+        <button id="saved" aria-label="Wishlist"><svg><use href="#heart"/></svg><span>Wishlist</span><b hidden></b></button>
+        <button id="bag" aria-label="Shopping bag"><svg><use href="#bag-icon"/></svg><span>Bag</span><b id="count" aria-live="polite">0</b></button>
+      </div>
     </div>
-    <form role="search" hidden id="search-panel">
-      <input aria-label="Search the collection" type="search" placeholder="Search by piece, fabric or colour…" autocomplete="off">
-      <button aria-label="Close search" type="button"><svg><use href="#cross"/></svg></button>
-    </form>
+    <nav class="wrap" aria-label="Shop departments">
+      <div id="departments"></div>
+      <button id="new"><span>New Arrivals</span></button>
+      <button id="best"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13 1c2 7-3 8-2 13 2-1 4-3 5-6 9 8 2 15-4 15S1 17 5 10l2 3c0-4 1-8 6-12Z"/></svg>Best Sellers</button>
+      <span><svg><use href="#truck"/></svg> Nationwide delivery</span>
+    </nav>
   </header>
   <main>
-    <section class="hero" aria-label="Campaign" aria-roledescription="carousel">
-      <div class="slides">
-        <img class="active" src="assets/harmattan.webp" alt="Model in a dark denim jacket and sunglasses in late afternoon light" fetchpriority="high">
-        <img src="assets/look-0.webp" alt="Washed utility overshirt against a clay wall">
-        <img src="assets/look-1.webp" alt="Boxy tee and cargo pants on a sunlit street">
-      </div>
-      <div class="campaign">
-        <div class="eyebrow"><i></i> Drop 01 <span></span> Now live</div>
-        <h1><span>Harmattan</span> <span>Capsule<em>.</em></span></h1>
-        <div class="actions">
-          <a class="btn" href="#shop">Shop Drop 01 <svg><use href="#arrow"/></svg></a>
-          <a class="btn outline" href="#lookbook">View Lookbook</a>
+    <div class="wrap">
+      <section class="hero" aria-label="Featured collections" aria-roledescription="carousel">
+        <img src="assets/shop/banner0.webp" alt="Orange track jacket and emerald striped polo" fetchpriority="high">
+        <div class="copy">
+          <div class="tag"><svg><use href="#starburst"/></svg><span>New season</span></div>
+          <h1>Fresh fits.<br><em>Bold moves.</em></h1>
+          <p>Everyday essentials and standout styles for everyone.</p>
+          <button class="primary" id="hero-shop"><span>Shop New Arrivals</span><svg><use href="#arrow"/></svg></button>
         </div>
-      </div>
-      <div class="carousel-controls">
-        <div aria-live="polite"><b>01</b><span></span>03</div>
-        <button aria-label="Previous photo"><svg><use href="#arrow"/></svg></button>
-        <button aria-label="Next photo"><svg><use href="#arrow"/></svg></button>
-      </div>
-    </section>
-
-    <section id="shop">
-      <div class="shop-head">
-        <h2><svg><use href="#sun"/></svg>Shop the Drop</h2>
-        <div id="filters" role="group" aria-label="Filter collection"></div>
-      </div>
-      <div id="results" hidden><span role="status"></span><button>Clear search</button></div>
-      <div id="products"></div>
-    </section>
-
-    <section id="lookbook" class="reveal">
-      <figure>
-        <img src="assets/look-0.webp" alt="Sand utility overshirt styled over a white vest and denim">
-        <figcaption>Look 01 <button data-piece="4">Washed Utility Overshirt <svg><use href="#arrow"/></svg></button></figcaption>
-      </figure>
-      <div>
-        <div class="eyebrow">Drop 01 / Lookbook</div>
-        <h2>Harmattan<br>in Lagos<em>.</em></h2>
-        <p>In the dry season, dust from the Sahara softens the Lagos skyline. By late afternoon, everything takes on the colour of clay.</p>
-        <p>We carried those tones into our first six pieces. A washed overshirt for the cooler mornings. Wide cuts that leave room for air as the city heats up.</p>
-        <figure>
-          <img src="assets/look-1.webp" alt="Olive cargos styled with a charcoal tee and cream shoes">
-          <figcaption>Look 02 <button data-piece="1">Raw Selvedge Cargo Pants <svg><use href="#arrow"/></svg></button></figcaption>
-        </figure>
-      </div>
-    </section>
-    <section class="craft reveal" aria-label="Craftsmanship">
-      <div><svg><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><h3>Heavyweight cotton</h3><p>Dense knits that hold their shape.</p></div>
-      <div><svg><path d="M3 3h10l10 10-10 10L3 13z"/><circle cx="8" cy="8" r="1.4"/></svg><h3>Numbered pieces</h3><p>Each run cut in small batches.</p></div>
-      <div><svg><path d="M2 18V5h13v13H8m7-10h4l4 6v4h-2M2 18h2"/><circle cx="6" cy="18" r="2"/><circle cx="19" cy="18" r="2"/></svg><h3>Express delivery</h3><p>Nationwide shipping across Nigeria.</p></div>
-    </section>
-  </main>
-  <footer>
-    <a class="logo" href="#top">SAHEL STUDIO<sup>®</sup></a>
-    <a href="#shop">Shop</a><a href="#lookbook">Lookbook</a>
-    <a href="mailto:hello@sahelstudio.com">hello@sahelstudio.com</a>
-    <a href="#top">Back to top ↑</a>
-  </footer>
-
-  <dialog id="detail" aria-labelledby="product-title">
-    <button class="close" aria-label="Close quick view"><svg><use href="#cross"/></svg></button>
-    <div id="info"></div>
-  </dialog>
-  <dialog id="drawer" aria-labelledby="bag-title">
-    <div class="drawer-body">
-      <div class="drawer-head">
-        <h2 id="bag-title">Your bag</h2>
-        <button class="close" aria-label="Close bag"><svg><use href="#cross"/></svg></button>
-      </div>
-      <div class="shipping"><div></div><progress aria-label="Free express shipping" max="80001" value="0"></progress></div>
-      <div id="items"></div>
-      <div class="summary">
-        <div>Subtotal <strong aria-live="polite"></strong></div>
-        <a class="btn" id="checkout" target="_blank" rel="noopener noreferrer">Checkout via WhatsApp <svg><use href="#arrow"/></svg></a>
-        <button id="continue">Continue shopping</button>
+        <div class="dots" aria-label="Select collection"></div>
+        <div class="arrows">
+          <button aria-label="Previous collection"><svg><use href="#next"/></svg></button>
+          <button aria-label="Next collection"><svg><use href="#next"/></svg></button>
+        </div>
+      </section>
+      <section id="categories">
+        <div class="heading"><h2>Shop by Category</h2><button class="link" id="all">View all <svg><use href="#arrow"/></svg></button></div>
+        <div class="categories"></div>
+      </section>
+      <div id="catalog">
+        <div class="heading" id="filter-status" hidden><h2 aria-live="polite"></h2><button class="link">Clear filters</button></div>
+        <div id="sections"></div>
       </div>
     </div>
+    <section id="reviews" class="band"><div class="wrap">
+      <div class="heading"><h2>Verified Customer Reviews</h2><button class="primary" id="write">Write a Review</button></div>
+      <p class="muted">Sample reviews illustrate the store experience. New reviews are local to this browser. Only a matching demo order can earn an order link.</p>
+      <div id="feedback"></div>
+    </div></section>
+    <section id="support" class="wrap">
+      <div><h2>Customer Support &amp; FAQ</h2>
+        <details><summary>Delivery timelines</summary>Allow 1–2 business days for Lagos and Abuja, 2–4 for other major cities and 3–7 elsewhere in Nigeria. Checkout estimates depend on your location.</details>
+        <details><summary>Size &amp; exchange policy</summary>Check the size guide in Quick View. Request an exchange within 7 days of delivery with your order ID. Keep tags and original packaging intact.</details>
+        <details><summary>Return guarantee</summary>Report damaged or incorrect items within 7 days with a photo for a replacement or refund. For hygiene, opened underwear and earrings are excluded from change-of-mind returns.</details>
+        <details><summary>How do I contact support?</summary>Email <a href="mailto:hello@sahelstudio.com">hello@sahelstudio.com</a> or <a href="https://wa.me/?text=Hello%20Sahel%20Studio%2C%20I%20need%20help" target="_blank" rel="noopener">share your question on WhatsApp</a>. These store contacts are illustrative.</details>
+      </div>
+      <form id="tracking"><svg><use href="#box"/></svg><h2>Track your order</h2>
+        <p>Find a demo order placed on this browser.</p>
+        <label>Tracking number<input required name="code" placeholder="#SHL-84920" maxlength="20"></label>
+        <button class="primary">Track Order</button><output></output>
+      </form>
+    </section>
+  </main>
+  <a id="support-link" href="#support" aria-label="Quick support"><svg><use href="#bubble"/></svg></a>
+  <footer><div class="wrap">
+    <div class="foot">
+      <div><a class="logo" href="./"><svg><use href="#starburst"/></svg>SAHEL STUDIO</a>
+        <p>Fashion from Lagos, for everyone.</p>
+        <div class="social"><a href="https://www.instagram.com/sahelstudio/">Instagram</a><a href="https://www.tiktok.com/@sahelstudio">TikTok</a><a href="https://x.com/sahelstudio">X</a><a href="https://wa.me/?text=Hi%20Sahel%20Studio">WhatsApp</a></div>
+      </div>
+      <div><h3>Shop</h3><a href="#categories">Categories</a><a href="#catalog">All products</a><a href="#reviews">Reviews</a></div>
+      <div><h3>Customer care</h3><a href="#support">Delivery &amp; returns</a><a href="#tracking">Track order</a><a href="mailto:hello@sahelstudio.com">Email us</a></div>
+      <form id="newsletter"><h3>Get the latest drops</h3><p>Demo newsletter signup · saved on this device only.</p>
+        <div class="inline"><input type="email" required aria-label="Newsletter email" placeholder="Your email address"><button class="primary">Sign up</button></div><output></output>
+      </form>
+    </div>
+    <div class="legal">© 2026 SAHEL STUDIO <div><span>Visa</span><span>Mastercard</span><span>Verve</span><span>Demo · No card data collected</span></div></div>
+  </div></footer>
+  <dialog id="quick" aria-label="Product details"><button class="close" aria-label="Close quick view"><svg><use href="#x"/></svg></button><div id="product"></div></dialog>
+  <dialog id="review" aria-labelledby="review-title">
+    <button class="close" aria-label="Close review"><svg><use href="#x"/></svg></button>
+    <form><h2 id="review-title">Write a Review</h2>
+      <label>Name<input required name="author" maxlength="40" pattern=".*\S.*"></label>
+      <label>City<input required name="city" maxlength="40" pattern=".*\S.*"></label>
+      <label>Product<select name="product"></select></label>
+      <label>Rating<select name="stars"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></label>
+      <label>Your review<textarea name="text" required rows="3" maxlength="500"></textarea></label>
+      <label>Demo order ID (optional)<input name="order" placeholder="#SHL-84920"></label>
+      <button class="primary">Post review</button><output></output>
+    </form>
   </dialog>
+  <dialog id="drawer" aria-labelledby="title">
+    <div class="drawer-body">
+      <div class="heading"><h2 id="title">Your bag</h2><button class="close" aria-label="Close checkout"><svg><use href="#x"/></svg></button></div>
+      <div id="steps"><span>1. Cart</span><span>2. Delivery</span><span>3. Payment</span></div>
+      <div id="pages">
+        <section id="cart">
+          <div id="items"></div>
+          <form id="promo"><label for="coupon">Promo code</label><div class="inline"><input id="coupon" placeholder="Try SAHEL10"><button>Apply</button></div><output></output></form>
+        </section>
+        <form id="delivery" autocomplete="off">
+          <p class="muted">Demo checkout · use example details. Delivery information stays in memory until confirmation.</p>
+          <label>Full Name<input name="fullName" required pattern=".*\S.*" maxlength="80"></label>
+          <label>Phone Number<input type="tel" name="phone" required pattern="\+?[0-9]{10,15}" placeholder="08012345678" title="10–15 digits, with optional leading +"></label>
+          <label>Street Address<input name="address" required pattern=".*\S.*" maxlength="150"></label>
+          <label>State / FCT<select name="state" required></select></label>
+          <label>City<select name="city" required></select></label>
+          <p id="estimate"></p>
+        </form>
+        <form id="payment">
+          <p class="muted">Demo only. No funds are collected and no order is sent to a merchant.</p>
+          <div id="methods"></div>
+          <div id="payment-info"></div>
+        </form>
+        <section id="confirmation">
+          <h2>Demo order confirmed</h2>
+          <p>Tracking number</p><strong></strong><p id="receipt"></p>
+          <a id="whatsapp" class="primary" target="_blank" rel="noopener">Share order via WhatsApp ↗</a>
+          <p class="muted">Saved in this browser only. No payment or fulfillment has been initiated.</p>
+          <button class="link" id="lookup">Track this order</button>
+        </section>
+      </div>
+      <div id="totals" aria-live="polite"></div>
+      <button class="primary" id="advance">Checkout</button>
+      <button class="link" id="back">Continue shopping</button>
+    </div>
+  </dialog>
+  <div role="status" id="toast" hidden></div>
 </body>
 </html>
