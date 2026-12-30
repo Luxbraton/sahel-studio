@@ -1,156 +1,344 @@
 const products = [
   {
-    name: 'Heavyweight Boxy Tee', price: 28000, color: '#292827',
-    shape: 'M110 51Q150 59 190 51L254 77L291 146L238 174L225 146L229 287Q150 295 71 287L75 146L62 174L9 146L46 77Z',
-    detail: `<path fill="#111" d="M110 51Q150 59 190 51Q150 112 110 51"/>
-      <path d="M102 55Q150 126 198 55M46 77L75 146L55 104M254 77L225 146L249 98M72 281Q150 289 228 281M13 139L65 166M286 139L235 166"/>
-      <path fill="#0004" stroke="none" d="M75 147L108 94L82 178L85 270ZM225 140L206 107L212 210ZM211 251L165 281L216 263Z"/>
-      <text x="172" y="132" fill="#e3d3b3" stroke="none" font-family="Anton" font-size="14">SAHEL</text>`
+    name: 'Heavyweight Boxy Tee', price: 28000, category: 'Tops',
+    shade: 'Washed black', swatch: '#393632', cut: 'Boxy drop shoulder',
+    description: 'A square silhouette with a high ribbed neck and sleeves cut just above the elbow. The deep charcoal wash softens at the seams, leaving each tee slightly different.',
+    fabric: '420GSM combed organic cotton jersey',
+    measurements: { 'Chest': [112, 118, 124, 130], 'Length': [66, 69, 72, 75] }
   },
   {
-    name: 'Raw Selvedge Cargo Pants', price: 55000, color: '#595743',
-    shape: 'M78 21H222L235 111L250 313L158 317L150 151L142 317L50 313L65 111Z',
-    detail: `<path d="M77 37H223M151 37V107Q168 106 168 87V37M105 37Q100 65 70 77M195 37Q200 65 230 77M53 301L142 305M247 301L158 305M72 299L86 79M228 299L214 79"/>
-      <circle cx="149" cy="29" r="4" fill="#bbb"/>
-      <path stroke-width="7" d="M101 20V41M199 20V41"/>
-      <path fill="#0003" stroke="none" d="M66 198L122 216L81 216L131 239L71 223L59 296ZM230 193L171 217L220 210L177 244L228 224L242 302Z"/>
-      <path fill="#565442" d="M58 115H115V188L54 184ZM242 115H185V188L246 184Z"/>
-      <path fill="#686650" d="M56 114H116V132L84 141L55 131ZM244 114H184V132L216 141L245 131Z"/>
-      <path d="M80 139L78 184M220 139L222 184M87 139L85 184M213 139L215 184"/>`
+    name: 'Raw Selvedge Cargo Pants', price: 55000, category: 'Bottoms',
+    shade: 'Olive', swatch: '#504931', cut: 'Wide straight leg',
+    description: 'Cut generously through the thigh with deep bellows pockets and a long, straight break over the shoe. Raw selvedge cloth develops creases and lighter edges with wear.',
+    fabric: '12 oz cotton selvedge denim',
+    measurements: { 'Waist': [76, 81, 86, 91], 'Inseam': [78, 80, 82, 84] }
   },
   {
-    name: 'Structured Corduroy Cap', price: 18000, color: '#99421e',
-    shape: 'M51 201Q41 81 160 76Q274 77 279 194Q254 221 200 228Q117 299 16 242Q9 236 51 201Z',
-    detail: `<ellipse cx="159" cy="76" rx="10" ry="5" fill="#743215"/>
-      <path d="M160 76Q74 106 89 196M160 76Q222 99 204 226M160 76Q267 90 254 208"/>
-      <path fill="#0002" d="M51 201Q144 179 204 226Q111 305 16 242Q9 236 51 201Z"/>
-      <path d="M18 234Q102 282 197 221M24 229Q102 270 190 217M31 223Q101 259 182 212"/>
-      <circle cx="227" cy="127" r="4"/><circle cx="154" cy="112" r="4"/>
-      <text transform="rotate(6 125 163) skewX(-8)" x="150" y="173" font-size="36" font-family="Anton" text-anchor="middle" fill="#f4e5c5" stroke="none">SAHEL</text>`
+    name: 'Structured Corduroy Cap', price: 18000, category: 'Headwear',
+    shade: 'Clay', swatch: '#994321', cut: 'Six-panel crown',
+    description: 'A sculpted crown and gently curved brim in fine ridged corduroy. A cotton sweatband lines the inside and a brass slider at the back adjusts the fit.',
+    fabric: '100% cotton, 14-wale corduroy',
+    measurements: { 'Head circumference': ['53–55', '55–57', '57–59', '59–61'] }
   },
   {
-    name: 'Distressed Zip Hoodie', price: 65000, color: '#494644',
-    shape: 'M95 84Q87 23 150 16Q213 23 205 84L252 107Q270 122 294 272L280 305L240 299L220 172L225 305H75L80 172L60 299L20 305L6 272Q30 122 48 107Z',
-    detail: `<path d="M95 84L150 108L205 84M150 16L150 42M48 107L80 172M252 107L220 172M10 271L63 265M290 271L237 265M75 283H225"/>
-      <path fill="#181716" d="M150 108Q58 47 150 42Q242 47 150 108"/>
-      <path fill="#0003" d="M84 248Q111 241 115 209H142V276H84ZM216 248Q189 241 185 209H158V276H216Z"/>
-      <path stroke="#b3aca3" stroke-width="3" d="M150 105V305"/>
-      <path stroke="#141414" stroke-width="3" d="M130 103L125 173M170 103L176 164"/>
-      <path stroke="#ada79b" stroke-dasharray="5 3 2 6" d="M77 299H176M205 153L186 156M208 158H186M26 202L57 207M235 192L261 185"/>`
+    name: 'Distressed Zip Hoodie', price: 65000, category: 'Tops',
+    shade: 'Faded ink', swatch: '#292725', cut: 'Oversized fit',
+    description: 'A double-layer hood sits high on the neck. The full metal zip and split kangaroo pocket give the body structure, with hand-finished abrasion along the ribs and seams.',
+    fabric: '460GSM brushed cotton fleece',
+    measurements: { 'Chest': [118, 124, 130, 136], 'Length': [64, 67, 70, 73] }
+  },
+  {
+    name: 'Washed Utility Overshirt', price: 48000, category: 'Tops',
+    shade: 'Dune', swatch: '#b99870', cut: 'Relaxed layering fit',
+    description: 'Two oversized flap pockets anchor a loose, straight body. Garment washing brings out the weave of the canvas and softens the collar for wearing open over a tee.',
+    fabric: '320GSM cotton canvas',
+    measurements: { 'Chest': [114, 120, 126, 132], 'Length': [71, 74, 77, 80] }
+  },
+  {
+    name: 'Relaxed Sweatpants', price: 38000, category: 'Bottoms',
+    shade: 'Heather grey', swatch: '#ada8a2', cut: 'Relaxed open hem',
+    description: 'A soft drawstring waist, deep side pockets and an easy line through the leg. The open hem falls over the shoe, weighted by a dense loopback knit.',
+    fabric: '400GSM cotton French terry',
+    measurements: { 'Waist': ['70–76', '77–83', '84–90', '91–97'], 'Inseam': [74, 76, 78, 80] }
   }
 ];
 
-const select = selector => document.querySelector(selector);
+const $ = selector => document.querySelector(selector);
 const money = amount => '₦' + amount.toLocaleString('en-US');
-const sizes = ['S','M','L','XL'];
-let serial = 0;
+const sizes = ['S', 'M', 'L', 'XL'];
+const selected = products.map(() => 'M');
+const categories = ['All', 'Tops', 'Bottoms', 'Headwear'];
+const detail = $('#detail');
+const drawer = $('#drawer');
+const search = $('#search-panel');
+const input = search.querySelector('input');
+const shop = $('#shop');
+const storageKey = 'sahel:harmattan:bag';
+const shippingThreshold = 80000;
+let category = 'All';
 
-function artwork(product) {
-  const id = 'cloth' + serial++;
-  return `<svg viewBox="0 0 300 340" aria-hidden="true">
-    <defs>
-      <linearGradient id="${id}">
-        <stop stop-color="#000" stop-opacity=".35"/>
-        <stop offset=".18" stop-color="#fff" stop-opacity=".09"/>
-        <stop offset=".29" stop-opacity=".45"/>
-        <stop offset=".4" stop-color="#fff" stop-opacity=".05"/>
-        <stop offset=".67" stop-opacity=".15"/>
-        <stop offset=".74" stop-opacity=".48"/>
-        <stop offset=".83" stop-color="#fff" stop-opacity=".1"/>
-        <stop offset="1" stop-opacity=".4"/>
-      </linearGradient>
-      <filter id="${id}grain"><feTurbulence baseFrequency=".64" numOctaves="3" stitchTiles="stitch"/></filter>
-      <clipPath id="${id}clip"><path d="${product.shape}"/></clipPath>
-    </defs>
-    <g transform="translate(21 24) scale(.86)">
-      <path fill="${product.color}" style="filter:drop-shadow(2px 6px 5px #0004)" d="${product.shape}"/>
-      <path fill="url(#${id})" d="${product.shape}"/>
-      <g stroke="#0007" stroke-width="1.5" fill="none">${product.detail}</g>
-      <g clip-path="url(#${id}clip)"><rect width="300" height="340" filter="url(#${id}grain)" opacity=".25"/></g>
-    </g></svg>`;
+const announcement = $('.track div');
+for (let i = 1; i < 6; i++) {
+  const repeat = announcement.cloneNode(true);
+  repeat.setAttribute('aria-hidden', 'true');
+  $('.track').append(repeat);
 }
 
-const drawer = select('dialog');
+const slides = document.querySelectorAll('.slides img');
+let current = 0;
+function moveSlide(direction) {
+  current = (current + direction + slides.length) % slides.length;
+  slides.forEach((image, index) => {
+    image.classList.toggle('active', index === current);
+    image.setAttribute('aria-hidden', index !== current);
+  });
+  $('.carousel-controls b').textContent = '0' + (current + 1);
+  $('.carousel-controls span').style.setProperty('--offset', current * 100 + '%');
+}
+moveSlide(0);
+$('.carousel-controls button').onclick = () => moveSlide(-1);
+$('.carousel-controls button:last-child').onclick = () => moveSlide(1);
+
+const observer = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    entry.target.classList.remove('waiting');
+    observer.unobserve(entry.target);
+  }
+}, {rootMargin: '0px 0px 60px'});
+function reveal(element) {
+  element.classList.add('reveal', 'waiting');
+  observer.observe(element);
+}
+
+function menu(open) {
+  $('#navigation').classList.toggle('open', open);
+  $('#menu').setAttribute('aria-expanded', open);
+}
+function toggleSearch(open) {
+  menu(false);
+  search.hidden = !open;
+  $('#find').setAttribute('aria-expanded', open);
+  if (open) {
+    input.focus({preventScroll: true});
+    shop.scrollIntoView();
+  }
+}
+$('#menu').onclick = () => {
+  const open = !$('#navigation').classList.contains('open');
+  toggleSearch(false);
+  menu(open);
+};
+$('#find').onclick = () => toggleSearch(search.hidden);
+search.querySelector('button').onclick = () => toggleSearch(false);
+search.onsubmit = event => {
+  event.preventDefault();
+  toggleSearch(false);
+  shop.scrollIntoView();
+};
+input.oninput = () => {
+  category = 'All';
+  filterProducts();
+};
+document.addEventListener('click', event => {
+  if (!event.target.closest('header')) toggleSearch(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !search.hidden) {
+    toggleSearch(false);
+    $('#find').focus();
+  } else if (event.key === 'Escape') menu(false);
+});
+matchMedia('(min-width:800px)').onchange = () => menu(false);
+function chooseCategory(name) {
+  category = name;
+  input.value = '';
+  toggleSearch(false);
+  filterProducts();
+}
+for (const group of [$('#navigation'), $('#filters')]) {
+  for (const name of categories) {
+    const button = document.createElement('button');
+    button.textContent = name;
+    button.onclick = () => {
+      chooseCategory(name);
+      shop.scrollIntoView();
+    };
+    group.append(button);
+  }
+}
+$('.actions a').onclick = $('#results button').onclick = () => chooseCategory('All');
+function filterProducts() {
+  const term = input.value.trim().toLowerCase();
+  let count = 0;
+  document.querySelectorAll('#products article').forEach((card, index) => {
+    const p = products[index];
+    const text = [p.name, p.category, p.shade, p.fabric, p.cut].join(' ').toLowerCase();
+    card.hidden = (category !== 'All' && category !== p.category) || !text.includes(term);
+    if (!card.hidden) count++;
+  });
+  document.querySelectorAll('nav button,#filters button').forEach(button => {
+    button.setAttribute('aria-pressed', button.textContent === category);
+  });
+  $('#results').hidden = !term;
+  $('#results span').textContent = `${count || 'No'} ${count === 1 ? 'piece' : 'pieces'} found for “${input.value.trim()}”`;
+}
+
+function photo(id) {
+  const p = products[id];
+  return `<img src="assets/piece-${id}.webp" alt="${p.name} in ${p.shade}">`;
+}
+function subtitle(p) {
+  return `<div class="colour"><i style="--swatch:${p.swatch}"></i>${p.shade} · ${p.cut}</div>`;
+}
+function purchase(id) {
+  return `<div class="purchase" data-id="${id}">
+    <div class="sizes" role="group" aria-label="Select size for ${products[id].name}">
+      ${sizes.map(size => `<button data-size="${size}" aria-pressed="${size === selected[id]}">${size}</button>`).join('')}
+    </div>
+    <button class="btn add" aria-live="polite">Add to Bag</button>
+  </div>`;
+}
+products.forEach((p, id) => {
+  const card = document.createElement('article');
+  card.innerHTML = `<div class="photo">
+    <button data-piece="${id}" aria-label="View ${p.name}">${photo(id)}</button>
+    <button class="quick" data-piece="${id}">Quick View</button>
+    </div>
+    <div class="product-heading"><h3>${p.name}</h3><strong>${money(p.price)}</strong></div>
+    ${subtitle(p)}${purchase(id)}`;
+  $('#products').append(card);
+});
+filterProducts();
+document.querySelectorAll('article,.reveal').forEach(reveal);
+
+function showPiece(id) {
+  const p = products[id];
+  const fields = Object.keys(p.measurements);
+  $('#info').innerHTML = `${photo(id)}
+    <div class="description" data-id="${id}">
+      <h2 id="product-title">${p.name}</h2>
+      ${subtitle(p)}<strong>${money(p.price)}</strong>
+      <p>${p.description}</p><p class="spec">${p.fabric} · ${p.cut}</p>
+      <details><summary>Size Guide (cm)</summary>
+        <table>
+          <thead><tr><th>Size</th>${fields.map(field => `<th>${field}</th>`).join('')}</tr></thead>
+          <tbody>${sizes.map((size,i) => `<tr data-size="${size}" class="${size === selected[id] ? 'selected' : ''}">
+            <th scope="row"><button>${size}</button></th>
+            ${fields.map(field => `<td>${p.measurements[field][i]}</td>`).join('')}</tr>`).join('')}
+          </tbody>
+        </table>
+      </details>
+      ${purchase(id)}
+      <button id="view-bag" hidden>View bag</button>
+    </div>`;
+  $('#view-bag').onclick = () => {
+    detail.close();
+    $('#bag').click();
+  };
+  detail.showModal();
+  detail.scrollTop = 0;
+}
+function chooseSize(id, size) {
+  selected[id] = size;
+  document.querySelectorAll(`[data-id="${id}"] [data-size]`).forEach(el => {
+    const active = el.dataset.size === size;
+    if (el.matches('tr')) el.classList.toggle('selected', active);
+    else el.setAttribute('aria-pressed', active);
+  });
+  document.querySelectorAll(`[data-id="${id}"] .add`).forEach(resetButton);
+}
+function resetButton(button) {
+  clearTimeout(button.timer);
+  button.classList.remove('added');
+  button.textContent = 'Add to Bag';
+}
+document.addEventListener('click', event => {
+  const target = event.target.closest('[data-piece],[data-size],.add');
+  if (!target) return;
+  if (target.hasAttribute('data-piece')) return showPiece(Number(target.dataset.piece));
+  const id = Number(target.closest('[data-id]').dataset.id);
+  if (target.dataset.size) return chooseSize(id, target.dataset.size);
+  const key = id + ':' + selected[id];
+  updateBag(key, (bag.get(key) || 0) + 1);
+  clearTimeout(target.timer);
+  if (detail.open) $('#view-bag').hidden = false;
+  target.classList.add('added');
+  target.textContent = 'Added ✓';
+  target.timer = setTimeout(() => resetButton(target), 1500);
+});
+
+// Store only product keys and quantities. Prices always come from the catalogue.
 const bag = new Map();
-const nav = select('nav');
-function toggleNav(open) {
-  nav.classList.toggle('open', open);
-  select('#menu').setAttribute('aria-expanded', open);
-}
-select('#menu').onclick = () => toggleNav(!nav.classList.contains('open'));
-nav.onclick = () => toggleNav(false);
-window.matchMedia('(min-width:760px)').onchange = () => toggleNav(false);
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+  for (const [key, quantity] of Object.entries(saved)) {
+    if (/^[0-9]+:(S|M|L|XL)$/.test(key) && products[key.split(':')[0]] &&
+        Number.isSafeInteger(quantity) && quantity > 0) bag.set(key, quantity);
+  }
+} catch { /* Storage may be unavailable in private browsing. */ }
 
+function updateBag(key, quantity) {
+  if (quantity > 0) bag.set(key, quantity);
+  else bag.delete(key);
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(Object.fromEntries(bag)));
+  } catch { /* The current session still works without persistence. */ }
+  renderBag();
+}
 function renderBag() {
-  let total = 0, count = 0;
-  const lines = ['Hello SAHEL STUDIO! I’d like to order from Drop 01:', ''];
-  const items = select('#items');
+  const items = $('#items');
+  const lines = ['Hello SAHEL STUDIO!', 'I’d like to order from Drop 01 — Harmattan Capsule.', ''];
+  let total = 0;
+  let count = 0;
+  const scroll = items.scrollTop;
   items.replaceChildren();
-  for (const [key, item] of bag) {
-    const {product, size, qty} = item;
-    const subtotal = product.price * qty;
-    count += qty;
-    total += subtotal;
-    lines.push(`${qty} × ${product.name} (Size ${size}) — ${money(subtotal)}`);
+  for (const [key, quantity] of bag) {
+    const [id, size] = key.split(':');
+    const p = products[id];
+    const amount = money(quantity * p.price);
+    count += quantity;
+    total += quantity * p.price;
+    lines.push(`${quantity} × ${p.name} — ${p.shade} / ${size} — ${amount}`);
     const row = document.createElement('div');
     row.className = 'row';
-    row.innerHTML = `${artwork(product)}<div><h3>${product.name}</h3>Size ${size} · ${money(subtotal)}
-      <div class="controls"><button aria-label="Decrease ${product.name} ${size}">−</button>${qty}<button aria-label="Increase ${product.name} ${size}">+</button></div></div>`;
-    row.querySelectorAll('button').forEach((button, i) => {
+    row.innerHTML = `${photo(id)}<div><h3>${p.name}</h3>
+      ${p.shade} · Size ${size} · <strong>${amount}</strong>
+      <div class="qty">
+        <button aria-label="Decrease ${p.name} ${size}">−</button>${quantity}
+        <button aria-label="Increase ${p.name} ${size}">+</button>
+        <button class="remove" aria-label="Remove ${p.name} ${size}">Remove</button>
+      </div></div>`;
+    row.querySelectorAll('button').forEach((button, index) => {
       button.onclick = () => {
-        item.qty += i ? 1 : -1;
-        if (!item.qty) bag.delete(key);
-        renderBag();
-        (items.querySelector(`[aria-label="${button.ariaLabel}"]`) || select('#close')).focus();
+        updateBag(key, [quantity - 1, quantity + 1, 0][index]);
+        const next = items.querySelector(`[aria-label="${button.getAttribute('aria-label')}"]`);
+        (next || $('#drawer .close')).focus({preventScroll: true});
       };
     });
     items.append(row);
   }
-  select('#count').textContent = count;
-  select('#price').textContent = money(total);
+  items.scrollTop = scroll;
+  $('#count').textContent = count;
+  $('#bag').setAttribute('aria-label', `Shopping bag, ${count} ${count === 1 ? 'item' : 'items'}`);
+  $('.summary strong').textContent = money(total);
+  const qualifies = total > shippingThreshold;
+  $('.shipping div').textContent = qualifies
+    ? 'Free express shipping to Lagos & Abuja unlocked.'
+    : `Add ${money(shippingThreshold + 1 - total)} for free Lagos & Abuja express shipping.`;
+  $('progress').value = total;
   if (count) {
-    lines.push('', 'Total: ' + money(total), 'Please confirm availability and delivery details.');
-    select('#order').href = 'https://wa.me/?text=' + encodeURIComponent(lines.join('\n'));
+    lines.push('', 'Subtotal: ' + money(total));
+    if (qualifies) lines.push('Free express shipping to Lagos & Abuja.');
+    lines.push('Please confirm availability and delivery details.');
+    $('#checkout').href = 'https://wa.me/?text=' + encodeURIComponent(lines.join('\n'));
   } else {
     items.textContent = 'Your bag is empty.';
-    select('#order').removeAttribute('href');
+    $('#checkout').removeAttribute('href');
   }
 }
+renderBag();
 
-function openBag() {
-  toggleNav(false);
+function closeDrawer() {
+  drawer.classList.remove('visible');
+  Promise.allSettled(drawer.getAnimations().map(animation => animation.finished))
+    .then(() => drawer.close());
+}
+$('#bag').onclick = () => {
+  toggleSearch(false);
   drawer.showModal();
   drawer.getBoundingClientRect();
   drawer.classList.add('visible');
-}
-function closeBag() {
-  drawer.classList.remove('visible');
-  Promise.allSettled(drawer.getAnimations().map(animation => animation.finished)).then(() => drawer.close());
-}
-select('#bag').onclick = openBag;
-select('#close').onclick = closeBag;
-drawer.oncancel = event => { event.preventDefault(); closeBag(); };
-drawer.onclick = event => { if (event.target === drawer) closeBag(); };
-
-products.forEach((product, index) => {
-  const card = document.createElement('article');
-  card.dataset.number = '/ 0' + (index + 1);
-  card.innerHTML = `${artwork(product)}<h3>${product.name}</h3>${money(product.price)}
-    <div class="sizes" role="group" aria-label="Size for ${product.name}">
-      ${sizes.map(size => `<button aria-pressed="${size === 'M'}">${size}</button>`).join('')}
-    </div><button class="add">Add to Bag +</button>`;
-  const pills = card.querySelectorAll('.sizes button');
-  pills.forEach(pill => pill.onclick = () => {
-    pills.forEach(button => button.setAttribute('aria-pressed', button === pill));
-  });
-  card.querySelector('.add').onclick = () => {
-    const size = card.querySelector('[aria-pressed=true]').textContent;
-    const key = index + size;
-    if (!bag.has(key)) bag.set(key, {product, size, qty: 0});
-    bag.get(key).qty++;
-    renderBag();
-    openBag();
-  };
-  select('#products').append(card);
-});
-renderBag();
+};
+$('#continue').onclick = () => {
+  closeDrawer();
+  shop.scrollIntoView();
+};
+$('#drawer .close').onclick = closeDrawer;
+drawer.oncancel = event => {
+  event.preventDefault();
+  closeDrawer();
+};
+drawer.onclick = event => { if (event.target === drawer) closeDrawer(); };
+$('#detail .close').onclick = () => detail.close();
+detail.onclick = event => { if (event.target === detail) detail.close(); };
